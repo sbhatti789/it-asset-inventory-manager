@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Home | IT Asset Inventory Manager{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Add New Asset</h2>
+
+    <form method="POST">
+        <label for="name">Device Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="asset_tag">Asset Tag</label>
+        <input type="text" id="asset_tag" name="asset_tag">
+
+        <label for="owner">Owner</label>
+        <input type="text" id="owner" name="owner">
+
+        <label for="department">Department</label>
+        <input type="text" id="department" name="department">
+
+        <label for="status">Status</label>
+        <select id="status" name="status">
+            <option value="In Use">In Use</option>
+            <option value="Available">Available</option>
+            <option value="Under Repair">Under Repair</option>
+            <option value="Retired">Retired</option>
+            <option value="Missing">Missing</option>
+        </select>
+
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location">
+
+        <label for="notes">Notes</label>
+        <textarea id="notes" name="notes" rows="4"></textarea>
+
+        <button type="submit">Add Asset</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Tracked Assets</h2>
+
+    <form method="GET" class="search-form">
+        <input type="text" name="search" placeholder="Search assets..." value="{{ search_query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if assets %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Device Name</th>
+                <th>Asset Tag</th>
+                <th>Owner</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Location</th>
+                <th>Notes</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for asset in assets %}
+            <tr>
+                <td>{{ asset.id }}</td>
+                <td>{{ asset.name }}</td>
+                <td>{{ asset.asset_tag }}</td>
+                <td>{{ asset.owner }}</td>
+                <td>{{ asset.department }}</td>
+                <td>{{ asset.status }}</td>
+                <td>{{ asset.location }}</td>
+                <td>{{ asset.notes }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('edit_asset', asset_id=asset.id) }}" class="edit-btn">Edit</a>
+                    <form action="{{ url_for('delete_asset', asset_id=asset.id) }}" method="POST">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No assets found.</p>
+    {% endif %}
+</section>
+{% endblock %}
